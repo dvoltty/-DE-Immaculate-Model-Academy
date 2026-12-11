@@ -46,6 +46,7 @@ window.initAdminDashboard=async function(){
  await load();
 };
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+window.handleStudentSignup = function(e) { e.preventDefault(); location.href = './register.html'; };
 window.handleLogin = async function(e) {
  e.preventDefault();
  const role = typeof currentLoginRole !== "undefined" ? currentLoginRole : "student";
