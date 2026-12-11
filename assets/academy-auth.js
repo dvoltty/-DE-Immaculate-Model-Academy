@@ -69,4 +69,26 @@ window.handleLogin = async function(e) {
  } catch(err) { alert(err.message); if(hint) hint.textContent=err.message; }
 };
 
+const academyOriginalNavigateTo = window.navigateTo;
+window.navigateTo = function(viewName) {
+ if (viewName === "student-dashboard" || viewName === "tutor-dashboard") {
+  api("/api/me").then(result => {
+   const u = result.user;
+   if (!u || u.status !== "approved" || (viewName === "student-dashboard" && u.role !== "student") || (viewName === "tutor-dashboard" && u.role !== "tutor")) {
+    currentUser = null;
+    alert("Your account must be approved by the Academy Administrator before you can access this dashboard.");
+    academyOriginalNavigateTo("login");
+    return;
+   }
+   academyOriginalNavigateTo(viewName);
+  }).catch(() => {
+   currentUser = null;
+   alert("Please sign in with an approved academy account to access the dashboard.");
+   academyOriginalNavigateTo("login");
+  });
+  return;
+ }
+ return academyOriginalNavigateTo(viewName);
+};
+
 })();
