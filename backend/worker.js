@@ -102,7 +102,7 @@ async function route(request,env) {
     const token=randomToken(32), expires=new Date(Date.now()+SESSION_DAYS*86400000).toISOString();
     await env.DB.prepare("INSERT INTO sessions (token_hash,user_id,expires_at,created_at) VALUES (?,?,?,?)").bind(await digest(token),user.id,expires,new Date().toISOString()).run();
     await audit(env,user.id,"auth.login",{role:user.role});
-    return json({ok:true,user:{id:user.id,name:user.full_name,email:user.email,role:user.role}},200,{...headers,"Set-Cookie":cookie(token)});
+    return json({ok:true,user:publicUser(user)},200,{...headers,"Set-Cookie":cookie(token)});
   }
   if(request.method==="GET" && path==="/api/me") {
     const user=await currentUser(request,env);
