@@ -61,7 +61,7 @@ async function ensureAdmin(env) {
 async function currentUser(request,env) {
   const token=getCookie(request,COOKIE); if(!token) return null;
   const tokenHash=await digest(token);
-  const row=await env.DB.prepare("SELECT u.id,u.full_name,u.email,u.role,u.status FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?")
+  const row=await env.DB.prepare("SELECT u.id,u.full_name,u.email,u.role,u.status FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND u.status='approved'")
     .bind(tokenHash,new Date().toISOString()).first();
   return row||null;
 }
