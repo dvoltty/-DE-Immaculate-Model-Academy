@@ -2,7 +2,7 @@
 /* ==========================================================================
    DE' IMMACULATE MODEL ACADEMY — COMPLETE LMS ENGINE
    Location: NTA–Ilawe Bypass Road, Opp. Federal Polytechnic Ado-Ekiti Satellite Campus
-   RC/BN: BN-3359087 | Contact: +234 806 704 7801
+   RC/BN: BN-3359087 | Contact: 08034654983
    Built by Boge Expression
    ========================================================================== */
 
@@ -120,7 +120,7 @@ function initDatabase() {
   if (!localStorage.getItem("dima_notifications")) {
     localStorage.setItem("dima_notifications", JSON.stringify([
       { title: "2022–2026 JAMB CBT Bank Ready", body: "120 questions per year from 2022 to 2026 are now active on all Student Dashboards.", time: "Just now" },
-      { title: "Boarding & Online Camp Enrollment Open", body: "Contact Admissions at NTA–Ilawe Bypass Road, Ado-Ekiti or call +234 806 704 7801.", time: "Today" }
+      { title: "Boarding & Online Camp Enrollment Open", body: "Contact Admissions at NTA–Ilawe Bypass Road, Ado-Ekiti or call 08034654983.", time: "Today" }
     ]));
   }
 }
