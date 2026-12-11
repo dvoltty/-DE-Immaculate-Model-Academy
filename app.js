@@ -243,7 +243,7 @@ function fillDemo(role) {
   } else {
     setLoginRole("admin", tabs[2]);
     document.getElementById("loginIdentifier").value = "admin@deimmaculate.edu.ng";
-    document.getElementById("loginPassword").value = "ImmaculateAdmin2026!";
+    document.getElementById("loginPassword").value = "";
   }
 }
 
