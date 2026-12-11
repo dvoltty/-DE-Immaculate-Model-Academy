@@ -74,6 +74,7 @@ async function requireAdmin(request,env) {
 }
 async function route(request,env) {
   const origin=request.headers.get("Origin")||"";
+  if(request.method==="GET" && new URL(request.url).pathname==="/health") return json({ok:true,service:"dima-academy-auth"});
   if(origin!==env.ALLOWED_ORIGIN) return json({error:"Origin not allowed"},403);
   if(request.method==="OPTIONS") return new Response(null,{status:204,headers:corsHeaders(origin,env)});
   const headers=corsHeaders(origin,env), url=new URL(request.url), path=url.pathname;
