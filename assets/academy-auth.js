@@ -46,7 +46,35 @@ window.initAdminDashboard=async function(){
  await load();
 };
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-window.handleStudentSignup = function(e) { e.preventDefault(); location.href = './register.html'; };
+window.handleStudentSignup = async function(e) {
+ e.preventDefault();
+ const form=e.currentTarget;
+ const msg=document.getElementById("inlineRegistrationMessage")||(()=>{const el=document.createElement("div");el.id="inlineRegistrationMessage";el.setAttribute("role","status");el.style.cssText="margin-top:14px;padding:12px;border-radius:10px;font-weight:700";form.appendChild(el);return el;})();
+ const btn=form.querySelector('button[type="submit"]');
+ const subjects=[...form.querySelectorAll("input[name='signupSub']:checked")].map(x=>x.value);
+ if(subjects.length<4){msg.textContent="Please select at least four subjects.";msg.style.background="#fff3d7";return;}
+ if(document.getElementById("regPassword").value.length<10){msg.textContent="Please use a password with at least 10 characters.";msg.style.background="#fff3d7";return;}
+ btn.disabled=true;msg.textContent="Submitting your registration for administrator review…";msg.style.background="#eef3ff";
+ try {
+  const result=await api("/api/register",{method:"POST",body:JSON.stringify({
+   fullName:document.getElementById("regName").value.trim(),
+   email:document.getElementById("regEmail").value.trim(),
+   phone:document.getElementById("regPhone").value.trim(),
+   password:document.getElementById("regPassword").value,
+   role:"student",
+   examType:document.getElementById("regExamType").value,
+   stream:document.getElementById("regStream").value,
+   plan:document.getElementById("regPlan").value,
+   boarding:document.getElementById("regBoarding").value,
+   subjects
+  })});
+  msg.textContent="Registration submitted successfully. Your account is PENDING. You cannot sign in or access the student dashboard until the Academy Administrator approves your application.";
+  msg.style.background="#e7f7ed";msg.style.color="#17633b";
+  form.reset();if(typeof updateSignupSubjects==="function")updateSignupSubjects();
+ } catch(err) {
+  msg.textContent=err.message;msg.style.background="#fff0f0";msg.style.color="#a32626";
+ } finally {btn.disabled=false;}
+};
 window.handleLogin = async function(e) {
  e.preventDefault();
  const role = typeof currentLoginRole !== "undefined" ? currentLoginRole : "student";
