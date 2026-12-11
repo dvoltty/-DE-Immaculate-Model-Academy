@@ -46,4 +46,26 @@ window.initAdminDashboard=async function(){
  await load();
 };
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+window.handleLogin = async function(e) {
+ e.preventDefault();
+ const role = typeof currentLoginRole !== "undefined" ? currentLoginRole : "student";
+ const hint = document.getElementById("loginRoleHint");
+ if (role === "admin") { location.href = "./admin-login.html"; return; }
+ try {
+  const result = await api("/api/login", {method:"POST", body:JSON.stringify({
+   email:document.getElementById("loginIdentifier").value.trim(),
+   password:document.getElementById("loginPassword").value
+  })});
+  const u = result.user;
+  if (role !== u.role) throw new Error("This account does not match the selected login type.");
+  if (role === "student") {
+   currentUser = {role:"student",data:{id:u.id,name:u.name,email:u.email,phone:u.phone,examType:u.examType||"JAMB",stream:u.stream||"Science",plan:u.plan||"",boarding:u.boarding||"Online Session",subjects:u.subjects||[],approved:true,online:true}};
+   loadStudentDashboard(); navigateTo("student-dashboard");
+  } else {
+   currentUser = {role:"tutor",data:{id:u.id,name:u.name,email:u.email,subject:"General",approved:true,online:true}};
+   loadTutorDashboard(); navigateTo("tutor-dashboard");
+  }
+ } catch(err) { alert(err.message); if(hint) hint.textContent=err.message; }
+};
+
 })();
