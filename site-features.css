@@ -1,0 +1,25 @@
+:root{--site-ui-ink:#172033;--site-ui-muted:#617087;--site-ui-accent:#174ea6;--site-ui-accent2:#d5a42a}
+#site-cookie-banner,#site-install-app,#site-cookie-settings,#site-cookie-modal{font-family:inherit;box-sizing:border-box}
+#site-cookie-banner *,#site-install-app *,#site-cookie-settings *,#site-cookie-modal *{box-sizing:border-box}
+#site-cookie-banner{position:fixed;z-index:99990;left:18px;bottom:18px;width:min(560px,calc(100vw - 36px));background:#fff;color:var(--site-ui-ink);border:1px solid #dce3ed;border-radius:18px;padding:20px;box-shadow:0 18px 55px #07162d30;display:none}
+#site-cookie-banner.is-visible{display:block}
+#site-cookie-banner h2,#site-cookie-modal h2{font-size:17px;line-height:1.3;margin:0 0 8px;color:var(--site-ui-ink)}
+#site-cookie-banner p,#site-cookie-modal p{font-size:13px;line-height:1.6;margin:0 0 15px;color:var(--site-ui-muted)}
+.site-cookie-actions{display:flex;gap:8px;flex-wrap:wrap}
+.site-cookie-actions button,.site-cookie-save{appearance:none;border:1px solid #d5dce7;border-radius:10px;padding:10px 13px;font:600 12px/1.2 inherit;cursor:pointer;background:#f7f9fc;color:#25334a}
+.site-cookie-actions .site-cookie-accept,.site-cookie-save{background:var(--site-ui-accent);border-color:var(--site-ui-accent);color:#fff}
+.site-cookie-actions .site-cookie-reject{background:#fff}
+#site-cookie-settings{position:fixed;z-index:99989;left:18px;bottom:18px;border:1px solid #d5dce7;border-radius:999px;padding:8px 12px;background:#fff;color:#334155;font:600 11px/1.2 inherit;box-shadow:0 5px 20px #07162d18;cursor:pointer}
+#site-cookie-modal[hidden]{display:none}
+#site-cookie-modal{position:fixed;z-index:99999;inset:0;background:#07162d88;display:grid;place-items:center;padding:18px}
+.site-cookie-panel{width:min(460px,100%);background:#fff;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0004}
+.site-cookie-option{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #edf0f5;font-size:13px;color:#26354a}
+.site-cookie-option small{display:block;color:#738096;font-size:11px;margin-top:3px}
+.site-cookie-option input{width:18px;height:18px;accent-color:var(--site-ui-accent)}
+.site-cookie-modal-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.site-cookie-modal-actions button{border:1px solid #d5dce7;border-radius:10px;padding:10px 13px;font:600 12px inherit;cursor:pointer;background:#f7f9fc;color:#25334a}
+.site-cookie-modal-actions .site-cookie-save{background:var(--site-ui-accent);color:#fff;border-color:var(--site-ui-accent)}
+#site-install-app{position:fixed;z-index:99980;right:18px;bottom:18px;border:0;border-radius:999px;padding:12px 16px;background:var(--site-ui-accent);color:#fff;box-shadow:0 9px 26px #07162d35;font:700 12px/1.2 inherit;cursor:pointer;display:flex;align-items:center;gap:8px}
+#site-install-app svg{width:16px;height:16px;flex:none}
+#site-install-app[hidden]{display:none}
+@media(max-width:600px){#site-cookie-banner{left:10px;bottom:10px;width:calc(100vw - 20px);padding:16px;border-radius:15px}.site-cookie-actions button{flex:1}#site-cookie-settings{left:10px;bottom:10px}#site-install-app{right:10px;bottom:10px;padding:11px 13px}#site-cookie-banner.is-visible+#site-cookie-settings{display:none}}
