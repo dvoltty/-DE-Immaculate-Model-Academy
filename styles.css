@@ -1378,3 +1378,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     transition-duration: .01ms !important;
   }
 }
+
+/* Academy header identity: navy and gold */
+.main-header{background:linear-gradient(110deg,#071a33,#102b52);border-bottom:2px solid #d9a928;box-shadow:0 10px 26px rgba(7,26,51,.18)}
+.main-header .brand-logo{display:flex;align-items:center;gap:12px}
+.main-header .brand-logo img{width:46px;height:56px;object-fit:contain;border-radius:10px;background:#fff;padding:2px;box-shadow:0 5px 16px rgba(0,0,0,.2)}
+.academy-brand-text{display:flex;flex-direction:column;gap:2px;color:#fff;line-height:1.1}
+.academy-brand-text strong{font-size:13px;letter-spacing:.045em}
+.academy-brand-text small{font-size:10px;letter-spacing:.16em;color:#f5d477;font-weight:800}
+.main-header .nav-btn{color:#f5f7fb}
+.main-header .nav-btn:hover,.main-header .nav-btn.active{background:rgba(255,255,255,.12);color:#f5d477}
+.main-header .nav-btn.portal-btn{background:linear-gradient(135deg,#f5d477,#d9a928);color:#102b52}
+@media(max-width:640px){.main-header .brand-logo img{width:38px;height:48px}.academy-brand-text strong{font-size:11px}.academy-brand-text small{font-size:9px}}
