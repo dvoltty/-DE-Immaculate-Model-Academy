@@ -29,8 +29,7 @@ const DEFAULT_TUTORS = [
 const ADMIN_ACCOUNT = {
   name: "Academy Proprietor & Admin",
   email: "admin@deimmaculate.edu.ng",
-  username: "admin",
-  password: "ImmaculateAdmin2026!"
+  username: "admin"
 };
 
 // SEED QUESTION BANK (Expands dynamically to 120 questions per exam/year)
@@ -254,13 +253,8 @@ function handleLogin(e) {
   const pw = document.getElementById("loginPassword").value;
 
   if (currentLoginRole === "admin") {
-    if ((id === ADMIN_ACCOUNT.email || id === ADMIN_ACCOUNT.username) && pw === ADMIN_ACCOUNT.password) {
-      currentUser = { role: "admin", data: ADMIN_ACCOUNT };
-      loadAdminDashboard();
-      navigateTo("admin-dashboard");
-      return;
-    }
-    alert("Invalid Admin credentials.");
+    window.location.href = "./admin-login.html";
+    return;
   } else if (currentLoginRole === "tutor") {
     const tutors = JSON.parse(localStorage.getItem("dima_tutors"));
     const found = tutors.find(t => t.email.toLowerCase() === id && t.password === pw);
