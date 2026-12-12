@@ -3,7 +3,7 @@ const API="https://dima-academy-auth.dvoltty.workers.dev";
 async function api(path,options={}) {
  const response=await fetch(API+path,{...options,credentials:"include",headers:{"Content-Type":"application/json",...(options.headers||{})}});
  const data=await response.json().catch(()=>({error:"Unexpected server response"}));
- if(!response.ok) throw new Error(data.error||"Request failed");
+ if(!response.ok) throw new Error((data.error||"Request failed")+(data.stage?" (Failed at: "+data.stage+")":""));
  return data;
 }
 window.initAcademySignup=function(){
