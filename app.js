@@ -302,6 +302,8 @@ function switchDashTab(prefix, tabName, btn) {
 function loadStudentDashboard() {
   const stu = currentUser.data;
   document.getElementById("stuWelcome").textContent = `Welcome, ${stu.name}`;
+  const stuProfile = document.getElementById("stuProfileName");
+  if (stuProfile) stuProfile.textContent = stu.name || "Student account";
   document.getElementById("stuBadgeStream").textContent = `${stu.examType} • ${stu.stream} • ${stu.boarding}`;
   document.getElementById("kpiStuExamStream").textContent = `${stu.examType} (${stu.stream})`;
   document.getElementById("kpiStuSubjects").textContent = stu.subjects.join(", ");
@@ -805,6 +807,8 @@ let tutorDraftQuestions = [];
 function loadTutorDashboard() {
   const tut = currentUser.data;
   document.getElementById("tutorWelcome").textContent = `Welcome, ${tut.name}`;
+  const tutorProfile = document.getElementById("tutProfileName");
+  if (tutorProfile) tutorProfile.textContent = tut.name || "Tutor account";
   document.getElementById("tutorSubjectBadge").textContent = `Faculty Tutor • ${tut.subject}`;
   document.getElementById("manExamSubject").value = tut.subject;
   document.getElementById("pdfSubject").value = tut.subject;
