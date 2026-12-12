@@ -477,35 +477,25 @@ function askExamAI() {
   const query = input.value.trim();
   const exam = document.getElementById("aiExamContext").value;
   if (!query) return;
-
   const box = document.getElementById("aiChatHistory");
-  box.innerHTML += `<div class="ai-msg user"><strong>You (${exam}):</strong> ${query}</div>`;
+  const userMessage = document.createElement("div");
+  userMessage.className = "ai-msg user";
+  const userLabel = document.createElement("strong");
+  userLabel.textContent = "You (" + exam + "): ";
+  userMessage.append(userLabel, document.createTextNode(query));
+  box.appendChild(userMessage);
+  const notice = document.createElement("div");
+  notice.className = "ai-msg bot";
+  const label = document.createElement("strong");
+  label.textContent = "DE' Immaculate AI Exam Tutor: ";
+  const body = document.createElement("p");
+  body.textContent = "The academy AI provider is not connected yet. Your question has not been sent to an AI model, and no generated answer is available. Please contact the academy administrator to configure a secure server-side AI integration.";
+  notice.append(label, body);
+  box.appendChild(notice);
   input.value = "";
-
-  const lower = query.toLowerCase();
-  let reply = "";
-
-  if (lower.includes("projectile") || lower.includes("physics") || lower.includes("ohm")) {
-    reply = `<strong>${exam} Physics Solution:</strong><br/>• <strong>Ohm's Law:</strong> V = IR (Voltage = Current × Resistance).<br/>• <strong>Projectile Motion:</strong> Time of flight T = (2u sinθ)/g, Maximum Height H = (u² sin²θ)/(2g), Horizontal Range R = (u² sin2θ)/g (Max range at θ = 45°).`;
-  } else if (lower.includes("concord") || lower.includes("english")) {
-    reply = `<strong>${exam} Use of English (Rules of Concord):</strong><br/>1. <em>Neither/Nor & Either/Or:</em> The verb agrees with the subject closest to it.<br/>2. <em>As well as / Together with:</em> The verb agrees with the first subject.<br/>3. <em>Each / Every / Everybody:</em> Always takes a singular verb (e.g., "Everyone <strong>is</strong> present").`;
-  } else if (lower.includes("electrolysis") || lower.includes("chemistry") || lower.includes("redox")) {
-    reply = `<strong>${exam} Chemistry Key Notes:</strong><br/>• <strong>OIL RIG:</strong> Oxidation Is Loss of electrons; Reduction Is Gain of electrons.<br/>• <strong>Faraday's 1st Law:</strong> m = ZIt (m = M I t / n F where F = 96,500 C/mol).`;
-  } else if (lower.includes("mitosis") || lower.includes("meiosis") || lower.includes("biology")) {
-    reply = `<strong>${exam} Biology Comparison:</strong><br/>• <strong>Mitosis:</strong> Occurs in somatic (body) cells, produces 2 identical diploid (2n) daughter cells.<br/>• <strong>Meiosis:</strong> Occurs in reproductive cells (gametes), produces 4 genetically varied haploid (n) cells.`;
-  } else if (lower.includes("elasticity") || lower.includes("economics")) {
-    reply = `<strong>${exam} Economics Formula:</strong><br/>• <strong>Price Elasticity of Demand (PED):</strong> PED = (%ΔQd) / (%ΔP). If PED > 1, demand is Elastic; if PED < 1, demand is Inelastic.`;
-  } else {
-    reply = `<strong>${exam} Exam Guide for "${query}":</strong><br/>1. Identify the core syllabus topic under ${exam} guidelines.<br/>2. Apply standard definitions, equations, and past question patterns from DE' Immaculate Model Academy's 2022–2026 archive.<br/>3. Practice 40–120 questions on this topic in your CBT Simulator or message your subject tutor directly.`;
-  }
-
-  setTimeout(() => {
-    box.innerHTML += `<div class="ai-msg bot"><strong>DE' Immaculate AI Tutor:</strong> ${reply}</div>`;
-    box.scrollTop = box.scrollHeight;
-  }, 250);
+  box.scrollTop = box.scrollHeight;
 }
 
-// ==========================================================================
 // SCIENTIFIC CALCULATOR
 // ==========================================================================
 function toggleSciCalc() {
@@ -568,10 +558,10 @@ async function startMediaCall(mode) {
     const vid = document.getElementById("localVideoPreview");
     vid.srcObject = localMediaStream;
     document.getElementById("videoStatusLabel").textContent =
-      mode === "video" ? "🔴 LIVE HD Video & Audio Connected" : "🎙️ LIVE Voice Call Active (Audio Only)";
+      mode === "video" ? "Local camera and microphone preview active — no remote participants are connected." : "Local microphone test active — no remote classroom connection.";
   } catch (err) {
     document.getElementById("videoStatusLabel").textContent =
-      `Simulated ${mode.toUpperCase()} Call Active (Allow browser camera/mic permissions for live hardware stream)`;
+      "Camera or microphone permission was unavailable. No live classroom connection has been established.";
   }
 }
 
@@ -579,7 +569,7 @@ async function toggleScreenShare() {
   try {
     const screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
     document.getElementById("localVideoPreview").srcObject = screenStream;
-    document.getElementById("videoStatusLabel").textContent = "🖥️ Sharing Screen with Classroom";
+    document.getElementById("videoStatusLabel").textContent = "Screen preview active on this device only — it is not being broadcast to a classroom.";
   } catch {
     alert("Screen sharing cancelled or unavailable in this browser window.");
   }
@@ -675,6 +665,10 @@ async function toggleVoiceNoteRecord() {
 }
 
 // ==========================================================================
+function showClassroomIntegrationNotice() {
+  const target = document.getElementById("tutorClassroomStatus");
+  if (target) target.textContent = "No live class was started. Connect and configure a real-time video provider before inviting students.";
+}
 // TUTOR DASHBOARD (MANUAL EXAM SETTER + PDF AUTO-QUIZ GENERATOR)
 // ==========================================================================
 let tutorDraftQuestions = [];
@@ -759,7 +753,7 @@ function publishManualExam() {
   document.getElementById("draftQuestionsPreview").innerHTML = "";
   document.getElementById("manExamTitle").value = "";
   renderTutorPublishedTests();
-  alert("✅ Exam published directly to Student Dashboards!");
+  alert("Exam saved in this browser only. It is not yet synchronized to student accounts on other devices because server-side exam publishing is not configured.");
 }
 
 async function handleTutorPDFUpload(event) {
