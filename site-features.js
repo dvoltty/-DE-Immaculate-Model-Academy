@@ -58,8 +58,25 @@
         alert("To install this website: open your browser menu (⋮ or the share icon) and choose 'Install app' or 'Add to Home screen'. If the option is missing, check that you are using HTTPS and a supported browser.");
       }
     });
+    const refresh=document.createElement("button");
+    refresh.type="button";refresh.id="site-refresh-button";refresh.textContent="Refresh";
+    refresh.setAttribute("aria-label","Refresh this page");refresh.title="Refresh this page";refresh.hidden=true;
+    const refreshStyle=document.createElement("style");
+    refreshStyle.textContent="#site-refresh-button{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100002;border:0;border-radius:999px;padding:13px 30px;background:#174ea6;color:#fff;box-shadow:0 14px 42px #07162d45;font:inherit;font-size:14px;font-weight:800;cursor:pointer}#site-refresh-button[hidden]{display:none!important}#site-refresh-button:disabled{opacity:.65;cursor:wait}@media(max-width:600px){#site-refresh-button{max-width:calc(100vw - 32px)}}";
+    document.head.appendChild(refreshStyle);document.body.appendChild(refresh);
     if("serviceWorker" in navigator && location.protocol==="https:"){
-      navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{});
+      let waitingWorker=null,reloadAfterUpdate=false;
+      const reveal=worker=>{waitingWorker=worker||null;refresh.hidden=false;};
+      refresh.addEventListener("click",()=>{refresh.disabled=true;reloadAfterUpdate=true;if(waitingWorker)waitingWorker.postMessage({type:"SKIP_WAITING"});else window.location.reload();});
+      navigator.serviceWorker.register("./sw.js",{scope:"./"}).then(reg=>{
+        const check=()=>{if(reg.waiting)reveal(reg.waiting);};
+        check();
+        reg.addEventListener("updatefound",()=>{const worker=reg.installing;if(worker)worker.addEventListener("statechange",()=>{if(worker.state==="installed"&&navigator.serviceWorker.controller)check();});});
+        const checkForUpdates=()=>{if(document.visibilityState==="visible")reg.update().then(check).catch(()=>{});};
+        checkForUpdates();window.setInterval(checkForUpdates,300000);
+        document.addEventListener("visibilitychange",checkForUpdates);
+      }).catch(()=>{});
+      navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloadAfterUpdate)window.location.reload();});
     }
   });
 })();
