@@ -14,16 +14,16 @@ const STREAM_SUBJECTS = {
 
 // 10 SPECIALIST TUTORS WITH USERNAMES & PASSWORDS
 const DEFAULT_TUTORS = [
-  { id: "T1", name: "Mr. Samuel Adeyemi", subject: "Mathematics", email: "tutor1@deimmaculate.edu.ng", password: "TutorPass101", approved: true, online: true },
-  { id: "T2", name: "Mrs. Grace Okafor", subject: "Use of English", email: "tutor2@deimmaculate.edu.ng", password: "TutorPass102", approved: true, online: true },
-  { id: "T3", name: "Engr. Tunde Bakare", subject: "Physics", email: "tutor3@deimmaculate.edu.ng", password: "TutorPass103", approved: true, online: true },
-  { id: "T4", name: "Dr. Folake Adebayo", subject: "Chemistry", email: "tutor4@deimmaculate.edu.ng", password: "TutorPass104", approved: true, online: false },
-  { id: "T5", name: "Mrs. Zainab Musa", subject: "Biology", email: "tutor5@deimmaculate.edu.ng", password: "TutorPass105", approved: true, online: true },
-  { id: "T6", name: "Mr. Chinedu Eze", subject: "Literature in English", email: "tutor6@deimmaculate.edu.ng", password: "TutorPass106", approved: true, online: false },
-  { id: "T7", name: "Barr. Segun Ogunleye", subject: "Government", email: "tutor7@deimmaculate.edu.ng", password: "TutorPass107", approved: true, online: true },
-  { id: "T8", name: "Mrs. Bisi Alabi", subject: "Economics", email: "tutor8@deimmaculate.edu.ng", password: "TutorPass108", approved: true, online: true },
-  { id: "T9", name: "Mr. Kehinde Oladipo", subject: "Financial Accounting", email: "tutor9@deimmaculate.edu.ng", password: "TutorPass109", approved: true, online: false },
-  { id: "T10", name: "Pastor Emmanuel Peters", subject: "CRS / IRS", email: "tutor10@deimmaculate.edu.ng", password: "TutorPass110", approved: true, online: true }
+  { id: "T1", name: "Mr. Samuel Adeyemi", subject: "Mathematics", email: "tutor1@deimmaculate.edu.ng", approved: true, online: true },
+  { id: "T2", name: "Mrs. Grace Okafor", subject: "Use of English", email: "tutor2@deimmaculate.edu.ng", approved: true, online: true },
+  { id: "T3", name: "Engr. Tunde Bakare", subject: "Physics", email: "tutor3@deimmaculate.edu.ng", approved: true, online: true },
+  { id: "T4", name: "Dr. Folake Adebayo", subject: "Chemistry", email: "tutor4@deimmaculate.edu.ng", approved: true, online: false },
+  { id: "T5", name: "Mrs. Zainab Musa", subject: "Biology", email: "tutor5@deimmaculate.edu.ng", approved: true, online: true },
+  { id: "T6", name: "Mr. Chinedu Eze", subject: "Literature in English", email: "tutor6@deimmaculate.edu.ng", approved: true, online: false },
+  { id: "T7", name: "Barr. Segun Ogunleye", subject: "Government", email: "tutor7@deimmaculate.edu.ng", approved: true, online: true },
+  { id: "T8", name: "Mrs. Bisi Alabi", subject: "Economics", email: "tutor8@deimmaculate.edu.ng", approved: true, online: true },
+  { id: "T9", name: "Mr. Kehinde Oladipo", subject: "Financial Accounting", email: "tutor9@deimmaculate.edu.ng", approved: true, online: false },
+  { id: "T10", name: "Pastor Emmanuel Peters", subject: "CRS / IRS", email: "tutor10@deimmaculate.edu.ng", approved: true, online: true }
 ];
 
 const ADMIN_ACCOUNT = {
@@ -55,7 +55,6 @@ function initDatabase() {
         name: "Adebayo Oluwaseun",
         email: "student@deimmaculate.edu.ng",
         phone: "+234 803 111 2233",
-        password: "Student2026!",
         examType: "JAMB",
         stream: "Science",
         plan: "Full Boarding + Coaching (₦85,000)",
@@ -69,7 +68,6 @@ function initDatabase() {
         name: "Chiamaka Nwosu",
         email: "chiamaka@student.ng",
         phone: "+234 805 444 5566",
-        password: "Student2026!",
         examType: "WAEC",
         stream: "Art",
         plan: "Online LMS & CBT Plan (₦15,000)",
@@ -249,37 +247,7 @@ function fillDemo(role) {
 
 function handleLogin(e) {
   e.preventDefault();
-  const id = document.getElementById("loginIdentifier").value.trim().toLowerCase();
-  const pw = document.getElementById("loginPassword").value;
-
-  if (currentLoginRole === "admin") {
-    window.location.href = "./admin-login.html";
-    return;
-  } else if (currentLoginRole === "tutor") {
-    const tutors = JSON.parse(localStorage.getItem("dima_tutors"));
-    const found = tutors.find(t => t.email.toLowerCase() === id && t.password === pw);
-    if (found) {
-      if (!found.approved) {
-        alert("Your tutor account is awaiting Admin approval.");
-        return;
-      }
-      currentUser = { role: "tutor", data: found };
-      loadTutorDashboard();
-      navigateTo("tutor-dashboard");
-      return;
-    }
-    alert("Invalid Tutor username or password.");
-  } else {
-    const students = JSON.parse(localStorage.getItem("dima_students"));
-    const found = students.find(s => s.email.toLowerCase() === id && s.password === pw);
-    if (found) {
-      currentUser = { role: "student", data: found };
-      loadStudentDashboard();
-      navigateTo("student-dashboard");
-      return;
-    }
-    alert("Invalid Student credentials. Please check your email/password or register first.");
-  }
+  alert("Secure academy authentication is unavailable. Please refresh the page and try again.");
 }
 
 function logout() {
@@ -965,81 +933,6 @@ function renderTutorPublishedTests() {
 // ==========================================================================
 // ADMIN DASHBOARD OVERSIGHT
 // ==========================================================================
-function loadAdminDashboard() {
-  const students = JSON.parse(localStorage.getItem("dima_students"));
-  const tutors = JSON.parse(localStorage.getItem("dima_tutors"));
-  const exams = JSON.parse(localStorage.getItem("dima_custom_exams"));
-  const results = JSON.parse(localStorage.getItem("dima_results"));
-
-  document.getElementById("admTotalStudents").textContent = students.length;
-  document.getElementById("admTotalTutors").textContent = tutors.filter(t => t.approved).length;
-  document.getElementById("admTotalExams").textContent = exams.length;
-  const passCount = results.filter(r => r.passed).length;
-  document.getElementById("admPassRate").textContent = results.length ? `${Math.round((passCount / results.length) * 100)}%` : "100%";
-
-  // Results Table
-  document.getElementById("admResultsTableBody").innerHTML = results.map(r => `
-    <tr>
-      <td><strong>${r.studentName}</strong></td>
-      <td>${r.examStream}</td>
-      <td>${r.subject}</td>
-      <td><strong>${r.score}%</strong></td>
-      <td>${r.passed ? "✅ Passed" : "❌ Failed"}</td>
-      <td>${r.date}</td>
-    </tr>
-  `).join("");
-
-  // Students Table
-  document.getElementById("admStudentsTableBody").innerHTML = students.map((s, idx) => `
-    <tr>
-      <td><strong>${s.name}</strong></td>
-      <td>${s.email}<br/><small>${s.phone}</small></td>
-      <td>${s.examType} • ${s.stream}</td>
-      <td>${s.plan}<br/><small>${s.boarding}</small></td>
-      <td>${s.approved ? "✅ Approved" : "⏳ Pending"}</td>
-      <td><button class="btn-xs" onclick="toggleStudentApproval(${idx})">${s.approved ? "Suspend" : "Approve"}</button></td>
-    </tr>
-  `).join("");
-
-  // 10 Tutors Table
-  document.getElementById("admTutorsTableBody").innerHTML = tutors.map((t, idx) => `
-    <tr>
-      <td><strong>${t.name}</strong></td>
-      <td>${t.subject}</td>
-      <td><code>${t.email}</code></td>
-      <td><code>${t.password}</code></td>
-      <td>${t.approved ? "✅ Approved" : "⛔ Suspended"}</td>
-      <td><button class="btn-xs" onclick="toggleTutorApproval(${idx})">${t.approved ? "Revoke" : "Approve"}</button></td>
-    </tr>
-  `).join("");
-
-  // All Exams List
-  document.getElementById("admAllExamsList").innerHTML = exams.map(ex => `
-    <div class="notif-item">
-      <strong>${ex.title}</strong> — ${ex.examType} (${ex.subject})<br/>
-      <small>Created by: ${ex.author} • ${ex.questions.length} Questions • ${ex.source}</small>
-    </div>
-  `).join("");
-
-  renderNotifications();
-  renderOnlinePresence();
-}
-
-function toggleStudentApproval(idx) {
-  const students = JSON.parse(localStorage.getItem("dima_students"));
-  students[idx].approved = !students[idx].approved;
-  localStorage.setItem("dima_students", JSON.stringify(students));
-  loadAdminDashboard();
-}
-
-function toggleTutorApproval(idx) {
-  const tutors = JSON.parse(localStorage.getItem("dima_tutors"));
-  tutors[idx].approved = !tutors[idx].approved;
-  localStorage.setItem("dima_tutors", JSON.stringify(tutors));
-  loadAdminDashboard();
-}
-
-// ==========================================================================
 // SHARED NOTIFICATIONS & ONLINE PRESENCE
 // ==========================================================================
 function pushNotification(title, body) {
@@ -1084,8 +977,27 @@ function renderOnlinePresence() {
 }
 
 // BOOTSTRAP ON LOAD
+function removeLegacyPlaintextPasswords() {
+  ["dima_students","dima_tutors"].forEach(key => {
+    try {
+      const rows = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(rows)) {
+        let changed = false;
+        const cleaned = rows.map(row => {
+          if (!row || !Object.prototype.hasOwnProperty.call(row, "password")) return row;
+          const copy = { ...row };
+          delete copy.password;
+          changed = true;
+          return copy;
+        });
+        if (changed) localStorage.setItem(key, JSON.stringify(cleaned));
+      }
+    } catch (error) { console.warn("Could not clean legacy local account fields.", error); }
+  });
+}
 document.addEventListener("DOMContentLoaded", () => {
   initDatabase();
+  removeLegacyPlaintextPasswords();
   updateSignupSubjects();
   renderOnlinePresence();
 });
