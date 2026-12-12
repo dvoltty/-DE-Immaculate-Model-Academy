@@ -133,5 +133,20 @@ window.navigateTo = function(viewName) {
  }
  return academyOriginalNavigateTo(viewName);
 };
+document.addEventListener("DOMContentLoaded",function(){
+ const requested=new URLSearchParams(window.location.search).get("portal");
+ if(requested!=="student"&&requested!=="tutor")return;
+ api("/api/me").then(result=>{
+  const u=result.user;
+  if(!u||u.status!=="approved"||u.role!==requested){location.replace("./"+requested+"-login.html");return;}
+  if(requested==="student"){
+   currentUser={role:"student",data:{id:u.id,name:u.name,email:u.email,phone:u.phone,examType:u.examType||"JAMB",stream:u.stream||"Science",plan:u.plan||"",boarding:u.boarding||"Online Session",subjects:u.subjects||[],approved:true,online:true}};
+   loadStudentDashboard();academyOriginalNavigateTo("student-dashboard");
+  }else{
+   currentUser={role:"tutor",data:{id:u.id,name:u.name,email:u.email,subject:"General",approved:true,online:true}};
+   loadTutorDashboard();academyOriginalNavigateTo("tutor-dashboard");
+  }
+ }).catch(()=>location.replace("./"+requested+"-login.html"));
+});
 
 })();
