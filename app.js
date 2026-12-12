@@ -13,18 +13,7 @@ const STREAM_SUBJECTS = {
 };
 
 // 10 SPECIALIST TUTORS WITH USERNAMES & PASSWORDS
-const DEFAULT_TUTORS = [
-  { id: "T1", name: "Mr. Samuel Adeyemi", subject: "Mathematics", email: "tutor1@deimmaculate.edu.ng", approved: true, online: true },
-  { id: "T2", name: "Mrs. Grace Okafor", subject: "Use of English", email: "tutor2@deimmaculate.edu.ng", approved: true, online: true },
-  { id: "T3", name: "Engr. Tunde Bakare", subject: "Physics", email: "tutor3@deimmaculate.edu.ng", approved: true, online: true },
-  { id: "T4", name: "Dr. Folake Adebayo", subject: "Chemistry", email: "tutor4@deimmaculate.edu.ng", approved: true, online: false },
-  { id: "T5", name: "Mrs. Zainab Musa", subject: "Biology", email: "tutor5@deimmaculate.edu.ng", approved: true, online: true },
-  { id: "T6", name: "Mr. Chinedu Eze", subject: "Literature in English", email: "tutor6@deimmaculate.edu.ng", approved: true, online: false },
-  { id: "T7", name: "Barr. Segun Ogunleye", subject: "Government", email: "tutor7@deimmaculate.edu.ng", approved: true, online: true },
-  { id: "T8", name: "Mrs. Bisi Alabi", subject: "Economics", email: "tutor8@deimmaculate.edu.ng", approved: true, online: true },
-  { id: "T9", name: "Mr. Kehinde Oladipo", subject: "Financial Accounting", email: "tutor9@deimmaculate.edu.ng", approved: true, online: false },
-  { id: "T10", name: "Pastor Emmanuel Peters", subject: "CRS / IRS", email: "tutor10@deimmaculate.edu.ng", approved: true, online: true }
-];
+const DEFAULT_TUTORS = [];
 
 const ADMIN_ACCOUNT = {
   name: "Academy Proprietor & Admin",
@@ -48,79 +37,12 @@ const BASE_QUESTIONS = [
 
 // INITIALIZE LOCAL STORAGE STATE
 function initDatabase() {
-  if (!localStorage.getItem("dima_students")) {
-    localStorage.setItem("dima_students", JSON.stringify([
-      {
-        id: "S1",
-        name: "Adebayo Oluwaseun",
-        email: "student@deimmaculate.edu.ng",
-        phone: "+234 803 111 2233",
-        examType: "JAMB",
-        stream: "Science",
-        plan: "Full Boarding + Coaching (₦85,000)",
-        boarding: "Full Boarding Facility",
-        subjects: ["Use of English", "Mathematics", "Physics", "Chemistry"],
-        approved: true,
-        online: true
-      },
-      {
-        id: "S2",
-        name: "Chiamaka Nwosu",
-        email: "chiamaka@student.ng",
-        phone: "+234 805 444 5566",
-        examType: "WAEC",
-        stream: "Art",
-        plan: "Online LMS & CBT Plan (₦15,000)",
-        boarding: "Online Session",
-        subjects: ["Use of English", "Literature in English", "Government", "CRS / IRS"],
-        approved: true,
-        online: true
-      }
-    ]));
-  }
-  if (!localStorage.getItem("dima_tutors")) {
-    localStorage.setItem("dima_tutors", JSON.stringify(DEFAULT_TUTORS));
-  }
-  if (!localStorage.getItem("dima_custom_exams")) {
-    localStorage.setItem("dima_custom_exams", JSON.stringify([
-      {
-        id: "EX-101",
-        title: "JAMB 2026 Science Mega Mock (120 Qs)",
-        examType: "JAMB",
-        subject: "Physics",
-        author: "Engr. Tunde Bakare",
-        source: "Tutor Published",
-        questions: generateFullQuestionSet("Physics", "JAMB", 120, 2026)
-      },
-      {
-        id: "EX-102",
-        title: "WAEC & NECO English Mastery Drill",
-        examType: "WAEC",
-        subject: "Use of English",
-        author: "Mrs. Grace Okafor",
-        source: "PDF Auto-Quiz",
-        questions: generateFullQuestionSet("Use of English", "WAEC", 60, 2025)
-      }
-    ]));
-  }
-  if (!localStorage.getItem("dima_results")) {
-    localStorage.setItem("dima_results", JSON.stringify([
-      { studentName: "Adebayo Oluwaseun", examStream: "JAMB (Science)", subject: "Physics", score: 88, passed: true, date: "2026-11-15" },
-      { studentName: "Chiamaka Nwosu", examStream: "WAEC (Art)", subject: "Use of English", score: 76, passed: true, date: "2026-11-16" }
-    ]));
-  }
-  if (!localStorage.getItem("dima_chat")) {
-    localStorage.setItem("dima_chat", JSON.stringify([
-      { channel: "general", sender: "Mr. Samuel Adeyemi (Tutor)", text: "Welcome to DE' Immaculate Model Academy Ado-Ekiti! Our 2022–2026 JAMB 120-question CBT banks are live.", time: "09:00 AM", isAudio: false },
-      { channel: "general", sender: "Adebayo Oluwaseun (Boarding Hall A)", text: "Good morning Sir! We just finished the 2026 Physics mock in the boarding study hall.", time: "09:14 AM", isAudio: false }
-    ]));
-  }
-  if (!localStorage.getItem("dima_notifications")) {
-    localStorage.setItem("dima_notifications", JSON.stringify([
-      { title: "2022–2026 JAMB CBT Bank Ready", body: "120 questions per year from 2022 to 2026 are now active on all Student Dashboards.", time: "Just now" },
-      { title: "Boarding & Online Camp Enrollment Open", body: "Contact Admissions at NTA–Ilawe Bypass Road, Ado-Ekiti or call 08034654983.", time: "Today" }
-    ]));
-  }
+  if (!localStorage.getItem("dima_students")) localStorage.setItem("dima_students", "[]");
+  if (!localStorage.getItem("dima_tutors")) localStorage.setItem("dima_tutors", "[]");
+  if (!localStorage.getItem("dima_custom_exams")) localStorage.setItem("dima_custom_exams", "[]");
+  if (!localStorage.getItem("dima_results")) localStorage.setItem("dima_results", "[]");
+  if (!localStorage.getItem("dima_chat")) localStorage.setItem("dima_chat", "[]");
+  if (!localStorage.getItem("dima_notifications")) localStorage.setItem("dima_notifications", "[]");
 }
 
 // GENERATE 120 QUESTIONS FOR ANY SUBJECT / EXAM / YEAR
@@ -228,22 +150,6 @@ function setLoginRole(role, btn) {
   document.getElementById("loginRoleTitle").textContent = titleMap[role];
 }
 
-function fillDemo(role) {
-  const tabs = document.querySelectorAll(".role-tab");
-  if (role === "student") {
-    setLoginRole("student", tabs[0]);
-    document.getElementById("loginIdentifier").value = "student@deimmaculate.edu.ng";
-    document.getElementById("loginPassword").value = "Student2026!";
-  } else if (role === "tutor") {
-    setLoginRole("tutor", tabs[1]);
-    document.getElementById("loginIdentifier").value = "tutor1@deimmaculate.edu.ng";
-    document.getElementById("loginPassword").value = "TutorPass101";
-  } else {
-    setLoginRole("admin", tabs[2]);
-    document.getElementById("loginIdentifier").value = "admin@deimmaculate.edu.ng";
-    document.getElementById("loginPassword").value = "";
-  }
-}
 
 function handleLogin(e) {
   e.preventDefault();
@@ -973,7 +879,7 @@ function renderOnlinePresence() {
     const el = document.getElementById(id);
     if (el) el.innerHTML = html;
   });
-  document.getElementById("globalOnlineCount").textContent = students.length + tutors.length + 9;
+  document.getElementById("globalOnlineCount").textContent = students.length + tutors.length;
 }
 
 // BOOTSTRAP ON LOAD
