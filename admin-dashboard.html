@@ -79,6 +79,7 @@ main{min-width:0}.top{min-height:84px;background:#fff;border-bottom:1px solid #e
 <script src="./assets/academy-auth.js"></script>
 <script>
 document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("adminSidebar").classList.toggle("open"));
+document.getElementById("activityTabMobile").addEventListener("click",()=>document.getElementById("activityTab").click());
 document.querySelectorAll(".nav-btn[data-status]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");}));
 document.querySelectorAll(".nav-btn[data-status]").forEach(b=>b.addEventListener("click",()=>{document.getElementById("adminSidebar").classList.remove("open");document.querySelector('.tabs button[data-status="'+b.dataset.status+'"]').click();}));
 document.getElementById("activityTab").addEventListener("click",()=>{document.getElementById("adminSidebar").classList.remove("open");document.getElementById("activityTabMobile").click();});
