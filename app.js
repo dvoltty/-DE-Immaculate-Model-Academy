@@ -260,17 +260,18 @@ function renderJAMBArchiveCards() {
   const years = [2022, 2023, 2024, 2025, 2026];
   const grid = document.getElementById("jambYearsGrid");
   const primarySub = currentUser.data.subjects[1] || "Mathematics";
-  grid.innerHTML = years.map(yr => `
-    <div class="test-mini-card">
-      <span class="tag-navy">JAMB UTME ${yr}</span>
-      <h4>${yr} Complete Question Bank</h4>
-      <p><strong>120 Verified Questions</strong> • Instant Grading & Scientific Calculator</p>
-      <button class="btn btn-gold btn-sm mt-10 full-w" onclick="launchJAMBYear(${yr}, '${primarySub}')">Launch ${yr} (120 Qs)</button>
-    </div>
-  `).join("");
+  grid.innerHTML = years.map(yr => {
+    const authored = BASE_QUESTIONS.filter(q => q.exam === "JAMB" && q.year === yr).length;
+    return `
+      <div class="test-mini-card">
+        <span class="tag-navy">JAMB practice · ${yr}</span>
+        <h4>${yr} Practice Set</h4>
+        <p><strong>${authored} authored seed item(s) available</strong><br>120-item practice format; available seed questions may repeat. Not represented as a verified official archive.</p>
+        <button class="btn btn-gold btn-sm mt-10 full-w" onclick="launchJAMBYear(${yr}, '${primarySub}')">Launch practice set</button>
+      </div>
+    `;
+  }).join("");
 }
-
-// ==========================================================================
 // CBT SIMULATOR ENGINE (40 – 120 QUESTIONS)
 // ==========================================================================
 let activeCBT = null;
@@ -307,7 +308,7 @@ function startCBTExam() {
 function launchJAMBYear(year, subject) {
   switchDashTab("stu", "cbt", document.querySelector("#view-student-dashboard .side-btn:nth-child(2)"));
   const questions = generateFullQuestionSet(subject, "JAMB", 120, year);
-  runCBTState(`JAMB ${year} Past Questions (120 Qs)`, subject, questions);
+  runCBTState(`JAMB ${year} Practice Set (120 items; seed questions may repeat)`, subject, questions);
 }
 
 function launchCustomExam(examId) {
