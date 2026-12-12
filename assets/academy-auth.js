@@ -6,6 +6,11 @@ async function api(path,options={}) {
  if(!response.ok) throw new Error((data.error||"Request failed")+(data.stage?" (Failed at: "+data.stage+")":""));
  return data;
 }
+window.academyRequireRole=async function(role){
+ const result=await api("/api/me"),user=result.user;
+ if(!user||user.status!=="approved"||user.role!==role)throw new Error("This action is restricted to an approved "+role+" account.");
+ return user;
+};
 window.initAcademySignup=function(){
  const stream=document.getElementById("stream"),box=document.getElementById("subjects");
  const options={Science:["Use of English","Mathematics","Physics","Chemistry","Biology"],Art:["Use of English","Literature in English","Government","CRS / IRS","Civic Education"],Commercial:["Use of English","Economics","Financial Accounting","Commerce","Mathematics"]};
