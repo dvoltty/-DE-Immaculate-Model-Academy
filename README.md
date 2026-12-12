@@ -13,7 +13,6 @@ Official Learning Management System & CBT Platform for **De Immaculate Model Aca
 2. Upload the extracted files (`index.html`, `styles.css`, `app.js`, `.nojekyll`, `README.md`, and the `assets/` folder) directly into the root of your GitHub repository (`-DE-Immaculate-Model-Academy`).
 3. Ensure **GitHub Pages** is enabled under **Settings → Pages → Deploy from a branch (`main` / `root`)**.
 
-## Default Login Credentials
-- **Admin:** `admin@deimmaculate.edu.ng` / `ImmaculateAdmin2026!`
-- **Tutor 1 (Maths):** `tutor1@deimmaculate.edu.ng` / `TutorPass101` (through `tutor10@deimmaculate.edu.ng` / `TutorPass110`)
-- **Demo Student:** `student@deimmaculate.edu.ng` / `Student2026!`
+## Account access
+
+Student and tutor accounts must be registered through the academy authentication service and approved by an administrator. The administrator account is provisioned through the Cloudflare Worker environment; passwords are never published in this repository.
