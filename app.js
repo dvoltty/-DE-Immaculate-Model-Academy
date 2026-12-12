@@ -318,7 +318,9 @@ function launchCustomExam(examId) {
   runCBTState(found.title, found.subject, found.questions);
 }
 
-function runCBTState(title, subject, questions) {
+async function runCBTState(title, subject, questions) {
+  try { await window.academyRequireRole("student"); } catch (error) { alert(error.message); return; }
+
   activeCBT = {
     title,
     subject,
@@ -686,7 +688,9 @@ function loadTutorDashboard() {
   renderOnlinePresence();
 }
 
-function addManualQuestionToDraft() {
+async function addManualQuestionToDraft() {
+  try { await window.academyRequireRole("tutor"); } catch (error) { alert(error.message); return; }
+
   const q = document.getElementById("manQText").value.trim();
   const opts = [
     document.getElementById("manOptA").value.trim(),
@@ -725,7 +729,9 @@ function addManualQuestionToDraft() {
   `).join("");
 }
 
-function publishManualExam() {
+async function publishManualExam() {
+  try { await window.academyRequireRole("tutor"); } catch (error) { alert(error.message); return; }
+
   const title = document.getElementById("manExamTitle").value.trim();
   const examType = document.getElementById("manExamType").value;
   const subject = document.getElementById("manExamSubject").value;
@@ -757,6 +763,8 @@ function publishManualExam() {
 }
 
 async function handleTutorPDFUpload(event) {
+  try { await window.academyRequireRole("tutor"); } catch (error) { alert(error.message); event.target.value = ""; return; }
+
   const file = event.target.files[0];
   if (!file) return;
 
