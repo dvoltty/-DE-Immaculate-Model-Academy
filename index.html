@@ -458,11 +458,15 @@
   <section id="view-student-dashboard" class="view-section dashboard-wrapper">
     <div class="dash-topbar">
       <div class="container dash-top-flex">
-        <div>
+        <div style="display:flex;align-items:center;gap:12px;min-width:0">
+          <button class="portal-menu-toggle" type="button" aria-label="Open student navigation" aria-expanded="false" onclick="togglePortalSidebar('student')">☰</button>
+          <div>
           <span class="badge-gold" id="stuBadgeStream">JAMB • Science</span>
           <h2 id="stuWelcome">Welcome, Student</h2>
+          </div>
         </div>
         <div class="dash-right-meta">
+          <span class="portal-profile-chip"><span class="portal-avatar">S</span><span id="stuProfileName">Student account</span></span>
           <span>📞 Academy Desk: <strong>08034654983</strong></span>
           <button class="btn-xs btn-danger" onclick="logout()">Logout</button>
         </div>
@@ -770,11 +774,15 @@
   <section id="view-tutor-dashboard" class="view-section dashboard-wrapper">
     <div class="dash-topbar">
       <div class="container dash-top-flex">
-        <div>
+        <div style="display:flex;align-items:center;gap:12px;min-width:0">
+          <button class="portal-menu-toggle" type="button" aria-label="Open tutor navigation" aria-expanded="false" onclick="togglePortalSidebar('tutor')">☰</button>
+          <div>
           <span class="badge-gold" id="tutorSubjectBadge">Tutor Portal</span>
           <h2 id="tutorWelcome">Welcome, Tutor</h2>
+          </div>
         </div>
         <div class="dash-right-meta">
+          <span class="portal-profile-chip"><span class="portal-avatar">T</span><span id="tutProfileName">Tutor account</span></span>
           <span>📞 Academy Desk: <strong>08034654983</strong></span>
           <button class="btn-xs btn-danger" onclick="logout()">Logout</button>
         </div>
