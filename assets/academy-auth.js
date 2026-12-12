@@ -109,6 +109,7 @@ window.handleLogin = async function(e) {
 
 const academyOriginalNavigateTo = window.navigateTo;
 window.navigateTo = function(viewName) {
+ if (viewName === "admin-dashboard") { location.href = "./admin-dashboard.html"; return; }
  if (viewName === "student-dashboard" || viewName === "tutor-dashboard") {
   api("/api/me").then(result => {
    const u = result.user;
