@@ -139,11 +139,12 @@ document.addEventListener("DOMContentLoaded",function(){
  api("/api/me").then(result=>{
   const u=result.user;
   if(!u||u.status!=="approved"||u.role!==requested){location.replace("./"+requested+"-login.html");return;}
+  const profile={id:u.id,name:u.name||u.full_name||"Academy member",email:u.email,phone:u.phone,examType:u.examType||u.exam_type||"JAMB",stream:u.stream||"Science",plan:u.plan||"",boarding:u.boarding||"Online Session",subjects:u.subjects||JSON.parse(u.subjects_json||"[]"),approved:true,online:true};
   if(requested==="student"){
-   currentUser={role:"student",data:{id:u.id,name:u.name,email:u.email,phone:u.phone,examType:u.examType||"JAMB",stream:u.stream||"Science",plan:u.plan||"",boarding:u.boarding||"Online Session",subjects:u.subjects||[],approved:true,online:true}};
+   currentUser={role:"student",data:profile};
    loadStudentDashboard();academyOriginalNavigateTo("student-dashboard");
   }else{
-   currentUser={role:"tutor",data:{id:u.id,name:u.name,email:u.email,subject:"General",approved:true,online:true}};
+   currentUser={role:"tutor",data:{...profile,subject:u.subject||"General"}};
    loadTutorDashboard();academyOriginalNavigateTo("tutor-dashboard");
   }
  }).catch(()=>location.replace("./"+requested+"-login.html"));
