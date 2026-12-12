@@ -1,5 +1,5 @@
 const COOKIE = "dima_session";
-const ITERATIONS = 310000;
+const ITERATIONS = 100000;
 const SESSION_DAYS = 7;
 const corsHeaders = (origin, env) => ({
   "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN,
