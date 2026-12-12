@@ -61,7 +61,7 @@ async function ensureAdmin(env) {
 async function currentUser(request,env) {
   const token=getCookie(request,COOKIE); if(!token) return null;
   const tokenHash=await digest(token);
-  const row=await env.DB.prepare("SELECT u.id,u.full_name,u.email,u.role,u.status FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND u.status='approved'")
+  const row=await env.DB.prepare("SELECT u.id,u.full_name,u.email,u.phone,u.role,u.status,u.exam_type,u.stream,u.plan,u.boarding,u.subjects_json,u.created_at,u.approved_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND u.status='approved'")
     .bind(tokenHash,new Date().toISOString()).first();
   return row||null;
 }
@@ -108,7 +108,7 @@ async function route(request,env) {
   if(request.method==="GET" && path==="/api/me") {
     const user=await currentUser(request,env);
     if(!user) return json({user:null},200,headers);
-    return json({user},200,headers);
+    return json({user:publicUser(user)},200,headers);
   }
   if(request.method==="POST" && path==="/api/logout") {
     const token=getCookie(request,COOKIE);
