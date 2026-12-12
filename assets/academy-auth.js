@@ -45,6 +45,16 @@ window.initAdminDashboard=async function(){
  document.getElementById("activityTab").onclick=()=>{document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));document.getElementById("activityTab").classList.add("active");document.getElementById("usersCard").hidden=true;document.getElementById("activityCard").hidden=false;};
  await load();
 };
+window.togglePortalSidebar=function(role){
+ const root=document.getElementById(role==="tutor"?"view-tutor-dashboard":"view-student-dashboard");
+ if(!root)return;const sidebar=root.querySelector(".dash-sidebar"),button=root.querySelector(".portal-menu-toggle");
+ if(!sidebar)return;const open=sidebar.classList.toggle("is-open");
+ if(button)button.setAttribute("aria-expanded",String(open));
+};
+document.addEventListener("click",function(e){
+ const side=e.target.closest(".dash-sidebar .side-btn");
+ if(side){const root=side.closest(".dashboard-wrapper");if(root){const sidebar=root.querySelector(".dash-sidebar"),button=root.querySelector(".portal-menu-toggle");if(sidebar)sidebar.classList.remove("is-open");if(button)button.setAttribute("aria-expanded","false");}}
+});
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 window.handleStudentSignup = async function(e) {
  e.preventDefault();
