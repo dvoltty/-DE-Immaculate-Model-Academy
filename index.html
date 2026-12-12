@@ -642,7 +642,7 @@
               <h3>🤖 DE' Immaculate AI Exam Assistant (JAMB, WAEC & NECO)</h3>
               <button class="btn btn-outline-navy btn-sm" onclick="toggleSciCalc()">🧮 Scientific Calculator</button>
             </div>
-            <p class="text-muted">Ask any question across JAMB, WAEC, NECO, or Post-UTME syllabi (Physics, Chemistry, Maths, Biology, English, Literature, Government, Economics, Accounting).</p>
+            <p class="text-muted">Academic support workspace for JAMB, WAEC, NECO and Post-UTME subjects. A secure AI provider connection is required before model-generated answers can be returned.</p><div class="notice" style="margin:12px 0;padding:12px;border:1px solid #f0e2bd;border-radius:9px;background:#fff9e9;color:#795d1a;font-size:12px;line-height:1.6">AI integration is not configured yet. Questions entered here will not be represented as AI-generated answers.</div>
 
             <div class="ai-search-bar mt-15">
               <select id="aiExamContext">
@@ -665,7 +665,7 @@
 
             <div id="aiChatHistory" class="ai-chat-box mt-15">
               <div class="ai-msg bot">
-                <strong>DE' Immaculate AI Tutor:</strong> Welcome! Ask me any past question, formula, or topic from JAMB (2022–2026), WAEC, NECO, or Post-UTME for an instant step-by-step explanation.
+                <strong>DE' Immaculate AI Tutor:</strong> The AI provider is not connected yet. This workspace is ready for a secure server-side integration.
               </div>
             </div>
           </div>
@@ -676,35 +676,19 @@
           <div class="panel-card">
             <div class="panel-head-flex">
               <h3>🎥 Interactive Live Classroom (Zoom-Style Video & Voice Call)</h3>
-              <span class="live-pill"><span class="dot"></span> Room Active: Ado-Ekiti Virtual Hall A</span>
+              <span class="live-pill">Video provider not configured</span>
             </div>
             <div class="video-stage mt-15">
               <div class="video-tile main-speaker">
                 <video id="localVideoPreview" autoplay muted playsinline></video>
-                <div class="video-overlay-label" id="videoStatusLabel">Camera & Mic Standby — Click Start Video or Voice Call</div>
+                <div class="video-overlay-label" id="videoStatusLabel">Local preview only — no classroom connection</div>
               </div>
-              <div class="video-sidebar-tiles">
-                <div class="participant-tile">
-                  <div class="avatar-circle">👨‍🏫</div>
-                  <strong>Mr. Adeyemi (Maths Tutor)</strong>
-                  <span class="status-tag">Speaking • Live</span>
-                </div>
-                <div class="participant-tile">
-                  <div class="avatar-circle">👩‍🏫</div>
-                  <strong>Mrs. Okafor (English Tutor)</strong>
-                  <span class="status-tag">Online</span>
-                </div>
-                <div class="participant-tile">
-                  <div class="avatar-circle">🎓</div>
-                  <strong>Boarding Hall A (14 Students)</strong>
-                  <span class="status-tag">Connected</span>
-                </div>
-              </div>
+              <div class="video-sidebar-tiles"><div class="participant-tile"><strong>Classroom connection unavailable</strong><span class="status-tag">No video provider or remote participants are connected. The preview on this page is local to your device.</span></div></div>
             </div>
             <div class="call-toolbar mt-15">
-              <button class="btn btn-navy" onclick="startMediaCall('video')">📹 Start HD Video Call</button>
-              <button class="btn btn-gold" onclick="startMediaCall('audio')">🎙️ Start Voice Call</button>
-              <button class="btn btn-outline-navy" onclick="toggleScreenShare()">🖥️ Share Screen</button>
+              <button class="btn btn-navy" onclick="startMediaCall('video')">📹 Test camera & mic (local)</button>
+              <button class="btn btn-gold" onclick="startMediaCall('audio')">🎙️ Test microphone (local)</button>
+              <button class="btn btn-outline-navy" onclick="toggleScreenShare()">🖥️ Preview screen share</button>
               <button class="btn btn-danger" onclick="stopMediaCall()">📵 End Call</button>
             </div>
           </div>
@@ -716,7 +700,7 @@
             <div class="wa-header">
               <div>
                 <h3>💬 DE' Immaculate Study Group & Tutor Direct</h3>
-                <small>Instant Messages & Voice Notes • Academic Desk: 08034654983</small>
+                <small>Local in-browser chat preview • Messages are not synchronized across student and tutor accounts yet.</small>
               </div>
               <select id="chatChannelSelect" onchange="renderChatMessages()">
                 <option value="general">📢 All Students & Tutors Lobby</option>
@@ -875,7 +859,7 @@
             <div class="mt-15">
               <h4>Draft Questions (<span id="draftQCount">0</span>)</h4>
               <div id="draftQuestionsPreview" class="draft-list"></div>
-              <button type="button" class="btn btn-gold mt-15" onclick="publishManualExam()">🚀 Publish Exam to Student Dashboard</button>
+              <button type="button" class="btn btn-gold mt-15" onclick="publishManualExam()">🚀 Save exam draft</button>
             </div>
           </div>
         </div>
@@ -937,10 +921,10 @@
         <div id="tut-tab-classroom" class="dash-tab">
           <div class="panel-card">
             <h3>🎥 Host Tutor Live Video & Voice Session</h3>
-            <p>Start a live video or audio broadcast for online & boarding students.</p>
+            <p>Real-time classroom broadcasting requires a configured video service. No remote classroom session can be started from this workspace yet.</p><div id="tutorClassroomStatus" class="notice" style="margin:12px 0;padding:12px;border:1px solid #f0e2bd;border-radius:9px;background:#fff9e9;color:#795d1a;font-size:12px;line-height:1.6">Video provider not configured. Scheduling and participant controls are not active.</div>
             <div class="call-toolbar mt-15">
-              <button class="btn btn-navy" onclick="alert('Live Tutor Video Classroom started! Students have been notified.')">📹 Launch Live Video Class</button>
-              <button class="btn btn-gold" onclick="alert('Live Audio Lecture started!')">🎙️ Start Audio Lecture</button>
+              <button class="btn btn-navy" onclick="showClassroomIntegrationNotice()">📹 Launch Live Video Class</button>
+              <button class="btn btn-gold" onclick="showClassroomIntegrationNotice()">🎙️ Start Audio Lecture</button>
             </div>
           </div>
         </div>
