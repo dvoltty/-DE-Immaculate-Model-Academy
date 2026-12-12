@@ -15,7 +15,7 @@ window.initAcademySignup=function(){
   e.preventDefault();const msg=document.getElementById("message"),btn=e.currentTarget.querySelector("button");btn.disabled=true;msg.textContent="Submitting application…";
   try{const subjects=[...box.querySelectorAll("input:checked")].map(x=>x.value);
    const data=await api("/api/register",{method:"POST",body:JSON.stringify({fullName:document.getElementById("fullName").value,email:document.getElementById("email").value,phone:document.getElementById("phone").value,role:document.getElementById("role").value,password:document.getElementById("password").value,examType:document.getElementById("examType").value,stream:stream.value,plan:document.getElementById("plan").value,boarding:document.getElementById("boarding").value,subjects})});
-   msg.style.color="#147044";msg.textContent=data.message;e.currentTarget.reset();draw();
+   msg.style.color="#147044";msg.textContent=data.message;e.currentTarget.reset();draw();if(window.resetSignupWizard)window.resetSignupWizard();
   }catch(err){msg.style.color="#a12b2b";msg.textContent=err.message;}finally{btn.disabled=false;}
  });
 };
