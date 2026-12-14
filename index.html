@@ -1109,5 +1109,32 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 <script src="https://dvoltty.github.io/dimaone/assets/dima-auth.js" defer></script>
 <style id="academy-install-cta">.academy-install-cta{max-width:1120px;margin:20px auto;padding:20px 22px;border-radius:18px;background:linear-gradient(110deg,#102a56,#1a477e);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 12px 30px #102a5622}.academy-install-cta p{margin:5px 0 0;color:#d9e5f5;font-size:13px}.academy-install-cta a{display:inline-block;background:#e6b942;color:#102a56;padding:11px 16px;border-radius:10px;font-weight:800;text-decoration:none;white-space:nowrap}@media(max-width:600px){.academy-install-cta{margin:14px;padding:16px;display:block}.academy-install-cta a{margin-top:12px}}</style>
 <script>(function(){function add(){if(document.querySelector('.academy-install-cta'))return;var box=document.createElement('section');box.className='academy-install-cta';box.innerHTML='<div><strong>Learn anywhere with the Academy app</strong><p>Get the native Android app for quick access to your Academy account and learning workspace.</p></div><a href="https://github.com/dvoltty/-DE-Immaculate-Model-Academy/releases/latest/download/DIMA-ACADEMY.apk">Download Android APK</a>';var main=document.querySelector('main')||document.body;main.insertBefore(box,main.firstChild);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();})();</script>
+
+<!-- DIMA Android app download panel -->
+<style id="dima-app-download-style">
+.dima-app-download{max-width:1120px;margin:28px auto;padding:24px;border-radius:20px;background:linear-gradient(120deg,#0b1d3a,#174b78);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:22px;box-shadow:0 14px 36px #071d3426}
+.dima-app-download .dima-app-copy{min-width:0}.dima-app-download .dima-app-kicker{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#9bd9f4}
+.dima-app-download h2{font-size:clamp(20px,3vw,27px);margin:7px 0}.dima-app-download p{margin:5px 0;color:#d5e5f3;font-size:13px;line-height:1.65}
+.dima-app-download .dima-app-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dima-app-download a{display:inline-block;padding:12px 17px;border-radius:11px;background:#f4c75e;color:#122744;font-weight:900;text-decoration:none;white-space:nowrap}
+.dima-app-download .dima-app-ios{font-size:12px;color:#d5e5f3}
+@media(max-width:650px){.dima-app-download{margin:16px 12px;padding:19px;display:block}.dima-app-download .dima-app-actions{margin-top:14px}.dima-app-download a{width:100%;text-align:center;white-space:normal}}
+</style>
+<script id="dima-app-download-script">
+(function(){
+ function mount(){
+  var old=document.querySelector('.academy-install-cta,.atlas-install-cta,.dima-app-download');
+  if(old)old.remove();
+  var box=document.createElement('section');
+  box.className='dima-app-download';
+  box.setAttribute('aria-label','Download the Android app');
+  box.innerHTML='<div class="dima-app-copy"><div class="dima-app-kicker">Take it with you</div><h2>Get the DE’ Immaculate Model Academy Android app</h2><p>Study, revise and access your Academy learning workspace on Android. Download the latest Android installer directly from the official project release.</p><p class="dima-app-ios">iPhone and iPad: an iOS app installer is not available from this Android APK.</p></div><div class="dima-app-actions"><a href="https://github.com/dvoltty/-DE-Immaculate-Model-Academy/releases/latest/download/DIMA-ACADEMY.apk" download>Download latest APK</a></div>';
+  var main=document.querySelector('main')||document.body;
+  main.insertBefore(box,main.firstChild);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+</script>
+
 </body>
 </html>
