@@ -458,7 +458,7 @@ function updateStudentKPIs() {
 // ==========================================================================
 // AI EXAM SEARCH & SOLVER (JAMB, WAEC, NECO, POST-UTME)
 // ==========================================================================
-const ACADEMY_AI_API = "https://dima-academy-ai.dvoltty.workers.dev";
+const ACADEMY_AI_API = "https://concord-ai-api.dvoltty.workers.dev";
 function quickAIPrompt(text) {
   const input = document.getElementById("aiPromptInput");
   if (!input) return;
@@ -493,13 +493,13 @@ async function askExamAI() {
   input.value = "";
   box.scrollTop = box.scrollHeight;
   try {
-    const response = await fetch(ACADEMY_AI_API + "/api/ask", {
+    const response = await fetch(ACADEMY_AI_API + "/api/exam/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question: query, exam, subject })
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok || !data.ok || !data.answer) throw new Error(data.error || "The AI service could not answer right now.");
+    if (!response.ok || !data.answer) throw new Error(data.error || "The AI service could not answer right now.");
     body.textContent = data.answer;
     if (status) status.textContent = "Connected · " + (data.model || "AI study model") + " · Check official exam-body notices for current dates, fees and registration rules.";
   } catch (error) {
