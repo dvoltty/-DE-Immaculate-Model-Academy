@@ -458,33 +458,57 @@ function updateStudentKPIs() {
 // ==========================================================================
 // AI EXAM SEARCH & SOLVER (JAMB, WAEC, NECO, POST-UTME)
 // ==========================================================================
+const ACADEMY_AI_API = "https://dima-academy-ai.dvoltty.workers.dev";
 function quickAIPrompt(text) {
-  document.getElementById("aiPromptInput").value = text;
+  const input = document.getElementById("aiPromptInput");
+  if (!input) return;
+  input.value = text;
   askExamAI();
 }
-
-function askExamAI() {
+async function askExamAI() {
   const input = document.getElementById("aiPromptInput");
-  const query = input.value.trim();
-  const exam = document.getElementById("aiExamContext").value;
-  if (!query) return;
+  const exam = document.getElementById("aiExamContext")?.value || "JAMB";
+  const subject = document.getElementById("aiSubjectContext")?.value || "General";
+  const query = input?.value.trim() || "";
+  if (!query) { input?.focus(); return; }
   const box = document.getElementById("aiChatHistory");
+  const status = document.getElementById("academyAIStatus");
+  const sendButton = document.querySelector(".ai-search-bar button");
+  if (!box) return;
+  if (sendButton) { sendButton.disabled = true; sendButton.textContent = "Thinking…"; }
   const userMessage = document.createElement("div");
   userMessage.className = "ai-msg user";
   const userLabel = document.createElement("strong");
-  userLabel.textContent = "You (" + exam + "): ";
+  userLabel.textContent = "You (" + exam + " · " + subject + "): ";
   userMessage.append(userLabel, document.createTextNode(query));
   box.appendChild(userMessage);
-  const notice = document.createElement("div");
-  notice.className = "ai-msg bot";
+  const answerMessage = document.createElement("div");
+  answerMessage.className = "ai-msg bot";
   const label = document.createElement("strong");
-  label.textContent = "DE' Immaculate AI Exam Tutor: ";
+  label.textContent = "DE’ Immaculate AI Exam Assistant: ";
   const body = document.createElement("p");
-  body.textContent = "The academy AI provider is not connected yet. Your question has not been sent to an AI model, and no generated answer is available. Please contact the academy administrator to configure a secure server-side AI integration.";
-  notice.append(label, body);
-  box.appendChild(notice);
+  body.textContent = "Working on your question…";
+  answerMessage.append(label, body);
+  box.appendChild(answerMessage);
   input.value = "";
   box.scrollTop = box.scrollHeight;
+  try {
+    const response = await fetch(ACADEMY_AI_API + "/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: query, exam, subject })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.ok || !data.answer) throw new Error(data.error || "The AI service could not answer right now.");
+    body.textContent = data.answer;
+    if (status) status.textContent = "Connected · " + (data.model || "AI study model") + " · Check official exam-body notices for current dates, fees and registration rules.";
+  } catch (error) {
+    body.textContent = "I couldn't complete that answer. " + (error.message || "Please try again in a moment.");
+    if (status) status.textContent = "AI connection issue: " + (error.message || "Please retry shortly.");
+  } finally {
+    if (sendButton) { sendButton.disabled = false; sendButton.textContent = "Ask AI"; }
+    box.scrollTop = box.scrollHeight;
+  }
 }
 
 // SCIENTIFIC CALCULATOR
