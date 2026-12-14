@@ -45,30 +45,19 @@ function initDatabase() {
   if (!localStorage.getItem("dima_notifications")) localStorage.setItem("dima_notifications", "[]");
 }
 
-// GENERATE 120 QUESTIONS FOR ANY SUBJECT / EXAM / YEAR
+// Return only authored, unique questions. Never recycle seed questions to pad an exam.
 function generateFullQuestionSet(subject, examType, count = 120, year = 2026) {
-  const list = [];
-  const matching = BASE_QUESTIONS.filter(q => q.subject === subject);
-  const pool = matching.length ? matching : BASE_QUESTIONS;
-
-  for (let i = 0; i < count; i++) {
-    const template = pool[i % pool.length];
-    if (i < pool.length) {
-      list.push({ ...template });
-    } else {
-      const variantNum = i + 1;
-      list.push({
-        subject,
-        exam: examType,
-        year,
-        q: `[${examType} ${year} • ${subject} Q${variantNum}] ${template.q} (Set ${Math.ceil(variantNum / pool.length)})`,
-        opts: [...template.opts],
-        ans: template.ans,
-        exp: template.exp
-      });
-    }
-  }
-  return list;
+  const seen = new Set();
+  return BASE_QUESTIONS
+    .filter(q => q.subject === subject && (!examType || q.exam === examType))
+    .filter(q => {
+      const key = String(q.q || "").trim().toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .slice(0, Math.max(0, count))
+    .map(q => ({ ...q, opts: [...q.opts] }));
 }
 
 // NAVIGATION & ROLE SWITCHING
@@ -266,7 +255,7 @@ function renderJAMBArchiveCards() {
       <div class="test-mini-card">
         <span class="tag-navy">JAMB practice · ${yr}</span>
         <h4>${yr} Practice Set</h4>
-        <p><strong>${authored} authored seed item(s) available</strong><br>120-item practice format; available seed questions may repeat. Not represented as a verified official archive.</p>
+        <p><strong>${authored} authored seed item(s) available</strong><br>Only authored, unique questions are included. Not represented as a verified official archive.</p>
         <button class="btn btn-gold btn-sm mt-10 full-w" onclick="launchJAMBYear(${yr}, '${primarySub}')">Launch practice set</button>
       </div>
     `;
@@ -293,22 +282,22 @@ function startCBTExam() {
       title = found.title;
       subjectLabel = found.subject;
       questions = found.questions.slice(0, qCount);
-      while (questions.length < qCount) {
-        questions.push(...generateFullQuestionSet(found.subject, found.examType, qCount - questions.length, 2026));
-      }
+      // Use only questions authored for this custom test; never pad by repeating another bank.
     }
   } else {
     subjectLabel = targetVal.replace("SUB:", "");
     questions = generateFullQuestionSet(subjectLabel, examType, qCount, 2026);
   }
 
+  if (!questions.length) { alert("No unique questions are currently available for this subject and exam. Please ask the Academy to add questions."); return; }
   runCBTState(title, subjectLabel, questions);
 }
 
 function launchJAMBYear(year, subject) {
   switchDashTab("stu", "cbt", document.querySelector("#view-student-dashboard .side-btn:nth-child(2)"));
   const questions = generateFullQuestionSet(subject, "JAMB", 120, year);
-  runCBTState(`JAMB ${year} Practice Set (120 items; seed questions may repeat)`, subject, questions);
+  if (!questions.length) { alert("No authored questions are currently available for this subject and year."); return; }
+  runCBTState(`JAMB ${year} Practice Set (${questions.length} unique questions available)`, subject, questions);
 }
 
 function launchCustomExam(examId) {
@@ -334,7 +323,7 @@ async function runCBTState(title, subject, questions) {
   document.getElementById("cbtResultScreen").style.display = "none";
   document.getElementById("cbtActiveScreen").style.display = "block";
   document.getElementById("cbtRunningTitle").textContent = title;
-  document.getElementById("cbtRunningSub").textContent = `Subject: ${subject} • Total Questions: ${questions.length}`;
+  document.getElementById("cbtRunningSub").textContent = `Subject: ${subject} • ${questions.length} unique questions available`;
 
   renderCBTQuestion();
   renderCBTPalette();
