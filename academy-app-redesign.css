@@ -99,3 +99,17 @@ body:has(.auth-shell),body:has(.portal-auth-card){background:radial-gradient(cir
 @media(max-width:760px){.dashboard-wrapper .dash-top-flex{align-items:flex-start;flex-direction:column}.dashboard-wrapper .dash-right-meta{justify-content:flex-start}.dashboard-wrapper .dash-layout{display:block;padding-top:14px}.dashboard-wrapper .dash-sidebar{position:relative;top:auto;margin-bottom:14px}.dashboard-wrapper .dash-main{width:100%}.dashboard-wrapper .video-stage{grid-template-columns:1fr}.dashboard-wrapper .ai-search-bar{grid-template-columns:1fr}.dashboard-wrapper .wa-input-bar{align-items:stretch;flex-direction:column}.dashboard-wrapper .wa-input-bar>*{width:100%}.dashboard-wrapper .wa-bubble{max-width:92%}}
 @media(max-width:480px){.dashboard-wrapper .kpi-grid{grid-template-columns:1fr 1fr;gap:8px}.dashboard-wrapper .kpi-card{padding:12px}.dashboard-wrapper .panel-card{padding:14px;border-radius:14px}.dashboard-wrapper .cbt-question-area{padding:14px}.dashboard-wrapper .cbt-controls{width:100%}.dashboard-wrapper .cbt-controls>*{flex:1}.dashboard-wrapper .call-toolbar>*{width:100%}}
 @media(prefers-reduced-motion:reduce){.dashboard-wrapper *{transition:none!important;animation:none!important}}
+
+
+/* FINAL ACADEMY HEADER — dark navy with crisp white identity and navigation */
+.top-utility-bar{background:#06142a!important;color:#f5f7fb!important;border-bottom:1px solid rgba(221,178,76,.45)!important}
+.top-utility-bar a,.top-utility-bar span,.top-utility-bar strong{color:#f5f7fb!important}
+.main-header{background:#071a35!important;color:#fff!important;border-bottom:2px solid #d6ad4f!important;box-shadow:0 10px 28px rgba(0,0,0,.28)!important}
+.main-header .container,.main-header .nav-flex{background:transparent!important}
+.main-header .brand-logo,.main-header .brand-logo strong,.main-header .brand-logo small,.main-header .academy-brand-text,.main-header .academy-brand-text strong,.main-header .academy-brand-text small,.main-header .fallback-brand,.main-header .fallback-brand strong,.main-header .fallback-brand small{color:#fff!important}
+.main-header .academy-brand-text small{color:#e7c46f!important}
+.main-header .nav-links .nav-btn{color:#f7f9fc!important;background:transparent!important;border:1px solid transparent!important}
+.main-header .nav-links .nav-btn:hover,.main-header .nav-links .nav-btn.active{color:#f5d477!important;background:rgba(255,255,255,.1)!important;border-color:rgba(245,212,119,.2)!important}
+.main-header .nav-links .nav-btn.portal-btn{color:#10233e!important;background:linear-gradient(135deg,#f6d982,#d6a83c)!important;border-color:#e7c46f!important}
+.main-header .nav-links .nav-btn.portal-btn:hover{color:#071a35!important;background:#fff!important}
+@media(max-width:760px){.main-header{background:#071a35!important}.main-header .nav-links{background:#0a2142!important;border:1px solid #29466a!important;border-radius:12px;padding:8px!important}.main-header .nav-links .nav-btn{color:#fff!important}}
