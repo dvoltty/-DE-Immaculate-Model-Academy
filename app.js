@@ -46,10 +46,10 @@ function initDatabase() {
 }
 
 // Return only authored, unique questions. Never recycle seed questions to pad an exam.
-function generateFullQuestionSet(subject, examType, count = 120, year = 2026) {
+function generateFullQuestionSet(subject, examType, count = 120, year = null) {
   const seen = new Set();
   return BASE_QUESTIONS
-    .filter(q => q.subject === subject && (!examType || q.exam === examType))
+     .filter(q => q.subject === subject && (!examType || q.exam === examType) && (year == null || q.year === year))
     .filter(q => {
       const key = String(q.q || "").trim().toLowerCase();
       if (!key || seen.has(key)) return false;
@@ -286,7 +286,7 @@ function startCBTExam() {
     }
   } else {
     subjectLabel = targetVal.replace("SUB:", "");
-    questions = generateFullQuestionSet(subjectLabel, examType, qCount, 2026);
+    questions = generateFullQuestionSet(subjectLabel, examType, qCount);
   }
 
   if (!questions.length) { alert("No unique questions are currently available for this subject and exam. Please ask the Academy to add questions."); return; }
