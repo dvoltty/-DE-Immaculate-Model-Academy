@@ -2,7 +2,7 @@ const COOKIE = "dima_session";
 const ITERATIONS = 100000;
 const SESSION_DAYS = 7;
 const corsHeaders = (origin, env) => ({
-  "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN,
+  "Access-Control-Allow-Origin": origin,
   "Access-Control-Allow-Credentials": "true",
   "Access-Control-Allow-Methods": "GET,POST,PATCH,OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
@@ -75,9 +75,10 @@ async function requireAdmin(request,env) {
 async function route(request,env) {
   const origin=request.headers.get("Origin")||"";
   if(request.method==="GET" && new URL(request.url).pathname==="/health") return json({ok:true,service:"dima-academy-auth"});
-  if(origin!==env.ALLOWED_ORIGIN) return json({error:"Origin not allowed"},403);
+  const allowedOrigins=new Set([env.ALLOWED_ORIGIN,"https://dvoltty.github.io","https://boa-hub.github.io","https://appassets.androidplatform.net","http://localhost","https://localhost","capacitor://localhost","ionic://localhost"]);
+  if(origin && !allowedOrigins.has(origin)) return json({error:"Origin not allowed"},403);
   if(request.method==="OPTIONS") return new Response(null,{status:204,headers:corsHeaders(origin,env)});
-  const headers=corsHeaders(origin,env), url=new URL(request.url), path=url.pathname;
+  const headers=origin?corsHeaders(origin,env):{}, url=new URL(request.url), path=url.pathname;
   if(request.method==="GET" && path==="/health") return json({ok:true,service:"dima-academy-auth"},200,headers);
   if(request.method==="POST" && path==="/api/register") {
     const data=await body(request);
