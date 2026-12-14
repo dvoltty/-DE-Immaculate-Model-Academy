@@ -1,6 +1,6 @@
 package com.dima.academy;
 
-import android.app.*;import android.os.*;import android.content.*;import android.graphics.Color;import android.graphics.Typeface;import android.graphics.drawable.GradientDrawable;import android.view.*;import android.view.inputmethod.*;import android.widget.*;import org.json.*;import java.net.*;import java.io.*;import java.nio.charset.StandardCharsets;import java.util.concurrent.*;
+import android.app.*;import android.os.*;import android.content.*;import android.net.Uri;import android.graphics.Color;import android.graphics.Typeface;import android.graphics.drawable.GradientDrawable;import android.view.*;import android.view.inputmethod.*;import android.widget.*;import org.json.*;import java.net.*;import java.io.*;import java.nio.charset.StandardCharsets;import java.util.concurrent.*;
 
 public class MainActivity extends Activity {
  static final String API="https://dima-academy-auth.dvoltty.workers.dev"; static final int NAVY=Color.rgb(16,42,86),GOLD=Color.rgb(230,185,66),INK=Color.rgb(28,42,63),MUTED=Color.rgb(105,120,140),BG=Color.rgb(246,248,252);
