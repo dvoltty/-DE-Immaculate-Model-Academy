@@ -657,15 +657,16 @@ html body header.main-header nav#mainNav .nav-btn.portal-btn:hover{background:#f
               <h3>🤖 DE' Immaculate AI Exam Assistant (JAMB, WAEC & NECO)</h3>
               <button class="btn btn-outline-navy btn-sm" onclick="toggleSciCalc()">🧮 Scientific Calculator</button>
             </div>
-            <p class="text-muted">Academic support workspace for JAMB, WAEC, NECO and Post-UTME subjects. A secure AI provider connection is required before model-generated answers can be returned.</p><div class="notice" style="margin:12px 0;padding:12px;border:1px solid #f0e2bd;border-radius:9px;background:#fff9e9;color:#795d1a;font-size:12px;line-height:1.6">AI integration is not configured yet. Questions entered here will not be represented as AI-generated answers.</div>
+            <p class="text-muted">Ask questions and get step-by-step explanations for JAMB UTME, WAEC, NECO and Post-UTME. Choose your exam and subject, then send your question to the secure DE’ Immaculate AI study service.</p><div id="academyAIStatus" role="status" aria-live="polite" style="margin:12px 0;padding:11px 13px;border:1px solid #b9dfcb;border-radius:10px;background:#effaf3;color:#17633b;font-size:12px;line-height:1.6">AI study assistant connected. Answers are AI-generated study support; verify current exam rules and official notices with the examination body.</div>
 
             <div class="ai-search-bar mt-15">
-              <select id="aiExamContext">
+              <select id="aiExamContext" aria-label="Choose examination">
                 <option value="JAMB">JAMB UTME</option>
                 <option value="WAEC">WAEC SSCE</option>
                 <option value="NECO">NECO SSCE</option>
                 <option value="POST-UTME">Post-UTME</option>
               </select>
+              <select id="aiSubjectContext" aria-label="Choose subject"><option>General</option><option>Use of English</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Economics</option><option>Government</option><option>Literature in English</option><option>Commerce</option><option>Financial Accounting</option><option>Geography</option><option>CRS / IRS</option><option>Further Mathematics</option><option>Agricultural Science</option><option>Computer Studies</option></select>
               <input type="text" id="aiPromptInput" placeholder="e.g., Explain Ohm's Law, Quadratic formula, Concord rules, Photosynthesis, Supply & Demand..." onkeydown="if(event.key==='Enter') askExamAI()" />
               <button class="btn btn-gold" onclick="askExamAI()">Ask AI</button>
             </div>
@@ -1057,7 +1058,7 @@ html body header.main-header nav#mainNav .nav-btn.portal-btn:hover{background:#f
     </div>
   <div class="dima-legal-credit" style="padding:14px 18px;text-align:center;font-size:12px;line-height:1.7;color:inherit;border-top:1px solid currentColor;border-color:rgba(150,160,175,.25)">© 2026 DE' Immaculate Model Academy (BN-3359087). All Rights Reserved. Built by <a href="https://dvoltty.github.io/dvoltty-creative-studio/" target="_blank" rel="noopener">Dovltty</a>.</div></footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261214-ai1"></script>
 <script src="./assets/academy-auth.js"></script>
 <script src="https://dvoltty.github.io/dvoltty-creative-studio/site-features-shared.js" defer></script>
 
